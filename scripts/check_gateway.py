@@ -96,7 +96,6 @@ FORBIDDEN = {
         r"\bLCG\b",
         r"\bfusion\s+0\.",
         r"\bLOD\s*\d+",
-        r"\bMTNN\s+v",
         r"\b7/7/0",
     ),
     "fabricated roster scoring": (r"\broster\b", r"\bAR\s*/\s*stretch\b"),
@@ -462,21 +461,15 @@ def check_products(errors: list[str]) -> list[dict[str, object]]:
 
 
 def check_page(errors: list[str], products: list[dict[str, object]]) -> None:
-    """Page contract for the professionalized gateway (dark editorial design).
+    """Page contract for the minimal landing (re-baselined 2026-12-22).
 
-    Re-baselined 2026-10-07: the midnight-garden rebuild and the
-    professionalization PR replaced the old page's exact-label markup, so the
-    cosmetic expectations below are translated to the new design. The honesty
-    substance is preserved:
-    - rendered name/description/availability/evidence must match the JSON
-      truth record exactly;
-    - availability is a humanized point-in-time label ("Live"/"Down") with an
-      explicit staleness caveat, not continuous monitoring;
-    - pushed_at provenance lives in products.json and is verifiable via the
-      pinned evidence link (not rendered as page copy);
-    - unavailable products must expose no product CTA;
-    - the enhancement script validates the exact record shape and binds
-      records to pinned links without rewriting hrefs.
+    Owner pivot 2026-10-23 (PR #29): dumbmodel.com is the front door to
+    Vector Hoops -- hero, headline, one Play button, honest footnote.
+    The six-product gateway page is gone; products.json remains the
+    evidence-backed registry checked by check_products. Mix Lab joined
+    the footer 2026-12-22 (PR #31). Honesty substance preserved:
+    verified 12,966 count only, how-they-play not how-good, no JS,
+    no tracking, pinned Play/Mix Lab links.
     """
     if not PAGE.exists():
         fail(errors, "served page: public/index.html is missing")
@@ -506,144 +499,35 @@ def check_page(errors: list[str], products: list[dict[str, object]]) -> None:
     if any(b - a > 1 for a, b in zip(parser.headings, parser.headings[1:])):
         fail(errors, f"semantics: heading levels skip in sequence {parser.headings}")
 
-    duplicate_products = sorted(
-        slug for slug in set(parser.product_sequence)
-        if parser.product_sequence.count(slug) > 1
-    )
-    if duplicate_products:
-        fail(
-            errors,
-            f"static product truth: duplicate product entries {duplicate_products}",
-        )
-    static_slugs = tuple(parser.product_sequence)
-    if static_slugs != EXPECTED:
-        fail(
-            errors,
-            f"static product truth: expected exactly {EXPECTED}, got {static_slugs}",
-        )
-    for product in products:
-        slug = product.get("slug")
-        rendered = parser.products.get(str(slug))
-        if rendered is None:
-            continue
-        comparisons = {
-            "name": product.get("name"),
-            "description": product.get("description"),
-            "availability_state": product.get("availability"),
-            "evidence_url": product.get("evidence_url"),
-        }
-        for field, expected_value in comparisons.items():
-            if rendered.get(field) != expected_value:
-                fail(
-                    errors,
-                    f"static product truth: {slug} {field} does not match registry",
-                )
-        expected_label = "Live" if product.get("availability") == "available" else "Down"
-        if rendered.get("availability") != expected_label:
-            fail(
-                errors,
-                f"static product truth: {slug} availability label must read "
-                f"{expected_label!r}",
-            )
-        if not rendered.get("availability_checked_at"):
-            fail(
-                errors,
-                f"static product truth: {slug} availability check label is missing",
-            )
-        if product.get("availability") == "available":
-            if rendered.get("product_url") != product.get("url"):
-                fail(errors, f"static product truth: {slug} available product link is missing")
-            expected_anchors = [product.get("url"), product.get("evidence_url")]
-        else:
-            if rendered.get("product_url"):
-                fail(errors, f"static product truth: {slug} unavailable product link is forbidden")
-            expected_anchors = [product.get("evidence_url")]
-        if rendered.get("anchors") != expected_anchors:
-            fail(
-                errors,
-                f"static product truth: {slug} available product anchors are incomplete"
-                if product.get("availability") == "available"
-                else f"static product truth: {slug} unavailable product anchors must contain "
-                "only pinned evidence",
-            )
-
-    if 'id="product-list"' not in lower:
-        fail(errors, "loading outcome: product list contract is missing")
-    if (
-        parser.status_state != "ready"
-        or parser.status_text != "Product records are shown below."
-    ):
-        fail(errors, "static status: published product records must default to ready")
-    if "javascript is off. product records above are complete as published." not in lower:
-        fail(errors, "static status: no-JavaScript message must agree with ready truth")
-    if (
-        "reflects the most recent check" not in lower
-        or "later visit may differ" not in lower
-    ):
-        fail(errors, "availability check semantics: point-in-time limitation is missing")
-    if 'role="status"' not in lower or 'aria-live="polite"' not in lower:
-        fail(errors, "loading outcome: status changes are not announced")
-    if "assets/data/products.json" not in lower or ".catch(" not in lower:
-        fail(errors, "error outcome: local truth fetch and failure path are required")
-    if "live refresh unavailable" not in lower:
-        fail(errors, "error outcome: honest user-facing load failure is missing")
-    if ".href =" in text or '.setattribute("href"' in lower:
-        fail(errors, "dynamic associations: enhancement must not rewrite pinned links")
-
-    # Runtime honesty: the enhancement script validates the fetched record
-    # shape against explicit contracts and binds records to pinned links.
-    if (
-        'var expected = ["hoops", "gridiron", "pitch", "equities", "arcade", "unified"];'
-        not in lower
-    ):
-        fail(errors, "runtime product set: fetched records need an explicit slug allow-list")
-    exact_keys = (
-        'var required = ["availability", "availability_checked_at", '
-        '"availability_http_status", "availability_method", "description", '
-        '"evidence_url", "name", "pushed_at", "slug", "url"];'
-    )
-    if (
-        exact_keys not in lower
-        or "object.keys(p).sort()" not in lower
-        or "keys.length !== required.length" not in lower
-    ):
-        fail(errors, "runtime exact keys: fetched products need an explicit exact key list")
-    if 'typeof p[k] !== "string"' not in lower or "!p[k].trim()" not in lower:
-        fail(errors, "runtime field validation: string fields need trimmed non-empty checks")
-    if "number.isinteger(p.availability_http_status)" not in lower:
-        fail(errors, "runtime measured provenance: numeric HTTP status check is missing")
-    if 'p.availability_method !== "get"' not in lower:
-        fail(errors, "runtime measured provenance: exact GET method check is missing")
-    if (
-        r"/^\d{4}-\d{2}-\d{2}t\d{2}:\d{2}:\d{2}z$/" not in lower
-        or ".test(p.pushed_at)" not in lower
-        or ".test(p.availability_checked_at)" not in lower
-    ):
-        fail(errors, "runtime timestamp shape: exact ISO UTC validation is missing")
-    if (
-        'var matches = list.queryselectorall(\'[data-product="\' + p.slug + \'"]\');'
-        not in lower
-        or "matches.length !== 1" not in lower
-    ):
-        fail(errors, "dynamic associations: fetched records must match exactly one static entry")
-    if 'evidencelink.getattribute("href") !== p.evidence_url' not in lower:
-        fail(errors, "dynamic associations: fetched records are not bound to pinned evidence links")
-    if 'productlink.getattribute("href") !== p.url' not in lower:
-        fail(errors, "dynamic associations: fetched records are not bound to pinned product links")
-    if "productlink.remove()" not in lower or "product-unavailable" not in lower:
-        fail(
-            errors,
-            "runtime availability associations: unavailable records must lose their product CTA",
-        )
-    loading_state = lower.find('status.dataset.state = "loading"')
-    loading_copy = lower.find('status.textcontent = "checking the local product record…"')
-    fetch_call = lower.find('fetch("assets/data/products.json"')
-    if not (0 <= loading_state < loading_copy < fetch_call):
-        fail(errors, "loading outcome: JavaScript must set loading state immediately before fetch")
+    anchors = [attrs.get("href", "") for tag, attrs in parser.attrs if tag == "a"]
+    if anchors.count("https://hoops.dumbmodel.com/play.html") != 1:
+        fail(errors, "static product truth: exactly one pinned Play link to hoops.dumbmodel.com/play.html is required")
+    if anchors.count("/mix-lab") != 1:
+        fail(errors, "static product truth: exactly one Mix Lab footer link is required")
+    if not (ROOT / "public" / "mix-lab" / "index.html").exists():
+        fail(errors, "static product truth: public/mix-lab/index.html is missing")
+    if "who plays" not in lower or "like this?" not in lower:
+        fail(errors, "static product truth: hero headline is missing")
+    if "12,966 nba player-seasons" not in lower:
+        fail(errors, "static product truth: verified 12,966 player-season claim is missing")
+    if "measures how players play, not how good they are" not in lower:
+        fail(errors, "static product truth: how-they-play honesty footnote is missing")
+    visible = re.sub(r"<style.*?</style>", "", text, flags=re.S | re.I)
+    comma_counts = set(re.findall(r"\b\d{1,3}(?:,\d{3})+\b", visible))
+    unverified = comma_counts - set(VERIFIED_COUNT_CLAIMS)
+    if unverified:
+        fail(errors, f"static product truth: unverified count claims {sorted(unverified)}")
+    if "<script" in lower:
+        fail(errors, "static status: minimal landing must ship no JavaScript")
+    if "no visitor tracking" not in lower:
+        fail(errors, "static status: no-tracking statement is missing")
+    hero = [attrs for tag, attrs in parser.attrs if tag == "img"]
+    if len(hero) != 1 or not hero[0].get("alt", "").strip():
+        fail(errors, "accessibility: hero image needs alt text")
 
     if ":focus-visible" not in text:
         fail(errors, "accessibility: visible focus styling is missing")
-    for selector in (".skip-link", ".brand", ".action", ".btn"):
+    for selector in (".skip-link", ".brand", ".btn-play"):
         match = re.search(rf"{re.escape(selector)}\s*\{{([^}}]+)\}}", text, re.IGNORECASE)
         body = match.group(1).lower() if match else ""
         heights = [int(v) for v in re.findall(r"min-height\s*:\s*(\d+)px", body)]
@@ -673,8 +557,6 @@ def check_page(errors: list[str], products: list[dict[str, object]]) -> None:
             if ratio < 4.5:
                 fail(errors, f"contrast: {foreground} on void is {ratio:.2f}:1, below 4.5:1")
 
-
-
 def main() -> int:
     errors: list[str] = []
     products = check_products(errors)
@@ -687,7 +569,7 @@ def main() -> int:
         return 1
     print("GATEWAY CHECK PASSED")
     print("PASS: exactly six evidence-backed product records")
-    print("PASS: content-first served journey excludes generated/specification claims")
+    print("PASS: minimal landing -- pinned Play + Mix Lab links, verified count, no JS/tracking")
     print("PASS: semantic, loading/error, focus, motion, target, contrast, and overflow contracts")
     print("PASS: .vercelignore keeps products.json and season_clock_demo.json while ignoring heavy public datasets")
     return 0

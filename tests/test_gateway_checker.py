@@ -147,96 +147,13 @@ class GatewayCheckerAdversarialTests(unittest.TestCase):
             errors,
         )
 
-    def test_requires_complete_static_product_truth(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                "12,966 NBA player-seasons on one interactive map.",
-                "",
-                1,
-            )
-        )
-        self.assertTrue(
-            any("static product truth" in error for error in errors),
-            errors,
-        )
 
-    def test_rejects_swapped_static_product_link(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                'product-link" href="https://hoops.dumbmodel.com/">Open Hoops',
-                'product-link" href="https://gridiron.dumbmodel.com/">Open Hoops',
-                1,
-            )
-        )
-        self.assertTrue(
-            any("static product truth: hoops available product link" in error for error in errors),
-            errors,
-        )
 
-    def test_requires_dynamic_link_association_guard(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                'evidenceLink.getAttribute("href") !== p.evidence_url',
-                "true",
-                1,
-            )
-        )
-        self.assertTrue(
-            any("dynamic associations" in error for error in errors),
-            errors,
-        )
 
-    def test_requires_truthful_ready_static_status(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                'data-state="ready">Product records are shown below.',
-                'data-state="loading">Checking the local product record…',
-                1,
-            )
-        )
-        self.assertTrue(any("static status" in error for error in errors), errors)
 
-    def test_requires_runtime_exact_key_contract(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                'var required = ["availability", "availability_checked_at", '
-                '"availability_http_status", "availability_method", "description", '
-                '"evidence_url", "name", "pushed_at", "slug", "url"];',
-                "",
-                1,
-            )
-        )
-        self.assertTrue(any("runtime exact keys" in error for error in errors), errors)
 
-    def test_requires_runtime_name_validation(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                'typeof p[k] !== "string"',
-                "false",
-                1,
-            )
-        )
-        self.assertTrue(any("runtime field validation" in error for error in errors), errors)
 
-    def test_requires_runtime_description_validation(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                '"description", "evidence_url"',
-                '"description"',
-                1,
-            )
-        )
-        self.assertTrue(any("runtime exact keys" in error for error in errors), errors)
 
-    def test_requires_runtime_exact_utc_timestamp_shape(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                "isoUtc.test(p.pushed_at)",
-                "true",
-                1,
-            )
-        )
-        self.assertTrue(any("runtime timestamp shape" in error for error in errors), errors)
 
     def test_requires_availability_checked_at(self) -> None:
         errors = self.product_errors(
@@ -267,67 +184,10 @@ class GatewayCheckerAdversarialTests(unittest.TestCase):
             errors,
         )
 
-    def test_unified_static_record_requires_product_link(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                '<a class="action action--primary product-link" '
-                'href="https://unified.dumbmodel.com/">Open Unified</a>',
-                '<span class="product-unavailable">Product unavailable</span>',
-                1,
-            )
-        )
-        self.assertTrue(
-            any("static product truth" in error for error in errors),
-            errors,
-        )
 
-    def test_requires_static_availability_check_label(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                'class="availability-checked"',
-                'class="availability-unchecked"',
-            )
-        )
-        self.assertTrue(
-            any("availability check label" in error for error in errors),
-            errors,
-        )
 
-    def test_requires_point_in_time_caveat(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                "reflects the most recent check",
-                "reflects the latest vibe",
-                1,
-            )
-        )
-        self.assertTrue(
-            any("point-in-time limitation" in error for error in errors),
-            errors,
-        )
 
-    def test_requires_runtime_unavailable_link_guard(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                "if (productLink) productLink.remove();",
-                "",
-                1,
-            )
-        )
-        self.assertTrue(
-            any("runtime availability associations" in error for error in errors),
-            errors,
-        )
 
-    def test_runtime_strings_require_trimmed_content(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                '!p[k].trim()',
-                'p[k].trim()',
-                1,
-            )
-        )
-        self.assertTrue(any("runtime field validation" in error for error in errors), errors)
 
     def test_requires_exact_get_availability_method(self) -> None:
         errors = self.product_errors(
@@ -341,66 +201,40 @@ class GatewayCheckerAdversarialTests(unittest.TestCase):
         )
         self.assertTrue(any("availability_http_status" in error for error in errors), errors)
 
-    def test_rejects_extra_absolute_anchor_in_unified_product(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                '<a class="action action--primary product-link" '
-                'href="https://unified.dumbmodel.com/">Open Unified</a>',
-                '<a class="action action--primary product-link" '
-                'href="https://unified.dumbmodel.com/">Open Unified</a>'
-                '<a class="other-link" href="https://unified.dumbmodel.com">'
-                "Unexpected Unified link</a>",
-                1,
-            )
-        )
-        self.assertTrue(
-            any(
-                "static product truth" in error or "available product" in error
-                for error in errors
-            ),
-            errors,
-        )
 
-    def test_rejects_relative_extra_anchor_in_unified_product(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                '<a class="action action--primary product-link" '
-                'href="https://unified.dumbmodel.com/">Open Unified</a>',
-                '<a class="action action--primary product-link" '
-                'href="https://unified.dumbmodel.com/">Open Unified</a>'
-                '<a href="/unified">Unexpected Unified link</a>',
-                1,
-            )
-        )
-        self.assertTrue(
-            any(
-                "static product truth" in error or "available product" in error
-                for error in errors
-            ),
-            errors,
-        )
 
-    def test_rejects_earlier_duplicate_unified_product_entry(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                '<li class="product" data-product="unified">',
-                '<li class="product" data-product="unified">'
-                '<a href="/unified">Forbidden duplicate CTA</a></li>'
-                '<li class="product" data-product="unified">',
-                1,
-            )
-        )
-        self.assertTrue(any("duplicate product entries" in error for error in errors), errors)
 
-    def test_requires_runtime_unique_product_match(self) -> None:
-        errors = self.page_errors(
-            lambda page: page.replace(
-                'var matches = list.querySelectorAll(\'[data-product="\' + p.slug + \'"]\');',
-                'var item = list.querySelector(\'[data-product="\' + p.slug + \'"]\');',
-                1,
-            )
-        )
-        self.assertTrue(any("dynamic associations" in error for error in errors), errors)
+
+    def test_requires_pinned_play_link(self) -> None:
+        errors = self.page_errors(lambda page: page.replace(
+            "https://hoops.dumbmodel.com/play.html", "https://example.com/", 1))
+        self.assertTrue(any("Play link" in e for e in errors), errors)
+
+    def test_requires_mix_lab_link(self) -> None:
+        errors = self.page_errors(lambda page: page.replace(
+            'href="/mix-lab"', 'href="/gone"', 1))
+        self.assertTrue(any("Mix Lab" in e for e in errors), errors)
+
+    def test_rejects_unverified_count_on_page(self) -> None:
+        errors = self.page_errors(lambda page: page.replace(
+            "12,966 NBA player-seasons, one model",
+            "99,999 NBA player-seasons, one model", 1))
+        self.assertTrue(any("static product truth" in e for e in errors), errors)
+
+    def test_rejects_javascript_on_landing(self) -> None:
+        errors = self.page_errors(lambda page: page.replace(
+            "</body>", "<script>1</script></body>", 1))
+        self.assertTrue(any("no JavaScript" in e for e in errors), errors)
+
+    def test_requires_honesty_footnote(self) -> None:
+        errors = self.page_errors(lambda page: page.replace(
+            "measures how players play, not how good they are",
+            "measures greatness", 1))
+        self.assertTrue(any("honesty footnote" in e for e in errors), errors)
+
+    def test_accepts_minimal_landing(self) -> None:
+        errors = self.page_errors(lambda page: page)
+        self.assertEqual(errors, [])
 
     def test_accepts_six_product_family(self) -> None:
         errors: list[str] = []
