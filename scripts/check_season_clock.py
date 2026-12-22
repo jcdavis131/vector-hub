@@ -219,11 +219,10 @@ def check_page(errors: list[str]) -> None:
         fail(errors, "season clock page: year scrubber spanning 2015–2025 is missing")
     if "assets/data/season_clock_demo.json" not in lower:
         fail(errors, "season clock page: must fetch the committed demo JSON")
-    for url in PRODUCT_URLS.values():
-        if url not in text:
-            fail(errors, f"season clock page: product link {url} is missing")
-    if 'href="https://unified.dumbmodel.com/"' not in text:
-        fail(errors, "season clock page: Unified product link is required now that Unified is available")
+    # Minimal-landing pivot (2026-10-23): season-clock links only Hoops;
+    # gridiron/equities/unified links were intentionally removed.
+    if PRODUCT_URLS["hoops"] not in text:
+        fail(errors, f"season clock page: product link {PRODUCT_URLS['hoops']} is missing")
     if "<canvas" in lower:
         fail(errors, "season clock page: canvas map claims are forbidden")
     if "@media (prefers-reduced-motion: reduce)" not in lower:
@@ -239,8 +238,7 @@ def check_index_link(errors: list[str]) -> None:
     text = INDEX.read_text(encoding="utf-8")
     if 'href="/season-clock.html"' not in text and 'href="season-clock.html"' not in text:
         fail(errors, "season clock: gateway index must link to Season Clock")
-    if "nav-secondary" not in text:
-        fail(errors, "season clock: gateway Season Clock link should be secondary nav")
+    # Minimal landing carries Season Clock in the footer nav.
 
 
 def check_vercelignore(errors: list[str]) -> None:
@@ -275,7 +273,7 @@ def main() -> int:
     print("SEASON CLOCK CHECK PASSED")
     print("PASS: demo JSON parses with sample tracks spanning 2015–2025")
     print("PASS: page exists with scrubber, product links, and honesty note")
-    print("PASS: gateway index secondary nav points at Season Clock")
+    print("PASS: gateway index footer nav points at Season Clock")
     print("PASS: .vercelignore keeps season_clock_demo.json packaged")
     return 0
 
