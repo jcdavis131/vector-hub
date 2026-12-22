@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
 
       <section class="card" aria-labelledby="weights-h">
         <h2 id="weights-h">2 · Construct weights</h2>
-        <p class="small">Weights are normalised to shares summing to 100%. Availability is the Dec 21, 2026 sample distribution scaled to 167,337,302 labels (modelled).</p>
+        <p class="small">Weights are normalised to shares summing to 100%. Availability is the Dec 22, 2026 resample distribution scaled to 189,285,121 labels (modelled).</p>
         <div id="sliders"></div>
         <div class="bar" id="share-bar" aria-hidden="true"></div>
         <p class="small mono" id="share-legend"></p>
@@ -168,8 +168,8 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
     <aside class="card trust" id="trust" aria-labelledby="trust-h">
       <h2 id="trust-h">Trust rail — read this first</h2>
       <ul>
-        <li><strong>Sample:</strong> 262,939 labelled rows (Dec 21, 2026 snapshot), scaled to 167,337,302 labels. Shares: article 64.9%, page 21.9%, product 6.2%, none 7.0%; English 46.0%; keep 93.0%.</li>
-        <li><strong>Counts snapshot:</strong> 187,716,019 labels · 8,603 / 100,000 WET files · as of Dec 22, 2026, 11:39 AM CST. This page embeds that snapshot; it does not refresh live, and applying Dec 21 shares to newer counts is an estimate.</li>
+        <li><strong>Sample:</strong> 295,747 labelled rows (Dec 22, 2026 stratified resample), scaled to 189,285,121 labels. Shares: article 65.1%, page 22.0%, product 6.2%, none 6.7%; English 45.8%; keep 93.3%.</li>
+        <li><strong>Counts snapshot:</strong> 189,285,121 labels · 8,675 / 100,000 WET files · as of Dec 22, 2026, 12:39 PM CST. This page embeds that snapshot; it does not refresh live, and applying Dec 22 resample shares to newer counts is an estimate.</li>
         <li><strong>Gold labels: 0.</strong> No human gold labels yet — construct assignments are model/heuristic-labelled and unvalidated against human judgment.</li>
         <li><strong>Agreement: 78.5%</strong> (unchanged, no new measurement in the Dec 22 snapshot).</li>
         <li><strong>License: unknown.</strong> Underlying web-text rights are not cleared. You are responsible for rights in any data you train on; Common Crawl terms apply to CC-derived data.</li>
@@ -189,13 +189,13 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
 <script>
 "use strict";
 /* Embedded snapshot — mixlab-data.json (generated 2026-12-22), do not rescale silently.
-   distribution: Dec 21 sample; counts: Dec 22 11:39 CST. */
+   distribution: Dec 22 resample; counts: Dec 22 12:39 CST. */
 var SNAP = {
-  sample_rows: 262939, scaled_total_labels: 167337302, distribution_as_of: "2026-12-21",
-  labels: 187716019, files_done: 8603, files_total: 100000,
-  counts_as_of: "2026-12-22T11:39:00-06:00", agreement_pct: 78.5, gold: 0,
-  keep_share: 0.93, companions_cap_rows: 43653, en_share: 0.46,
-  construct_shares: {article:0.649, page:0.219, product:0.062, none:0.070}
+  sample_rows: 295747, scaled_total_labels: 189285121, distribution_as_of: "2026-12-22",
+  labels: 189285121, files_done: 8675, files_total: 100000,
+  counts_as_of: "2026-12-22T12:39:00-06:00", agreement_pct: 78.5, gold: 0,
+  keep_share: 0.9334, companions_cap_rows: 43653, en_share: 0.4577,
+  construct_shares: {article:0.6508, page:0.2204, product:0.0623, none:0.0666}
 };
 var CONSTRUCTS = [
   {id:"article", label:"Article", sub:"long-form article construct", color:"#8A9A8B"},
@@ -253,7 +253,7 @@ function recipe(){
       distribution_as_of:SNAP.distribution_as_of, labels:SNAP.labels,
       files_done:SNAP.files_done, files_total:SNAP.files_total, counts_as_of:SNAP.counts_as_of,
       agreement_pct:SNAP.agreement_pct, gold_labels:SNAP.gold},
-    warnings:["Modelled estimates from a 262,939-row labelled sample; not corpus totals.",
+    warnings:["Modelled estimates from a 295,747-row labelled resample; not corpus totals.",
       "Gold labels: 0 — assignments unvalidated against human judgment.",
       "License unknown — underlying web-text rights not cleared.",
       "Metadata-only — no underlying text hosted or served.",
