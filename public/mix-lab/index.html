@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0C110D">
-<title>Mix Lab — pretraining mix designer · Dumbmodel</title>
+<title>Mix Lab — Ossie CC dashboard + pretraining mix designer · Dumbmodel</title>
 <meta name="description" content="Design, compare, share and export a pretraining data mix over a labelled Common Crawl sample. Modelled estimates, honest provenance, metadata-only. No quality or optimal-mix claims.">
 <meta property="og:title" content="Mix Lab — pretraining mix designer">
 <meta property="og:description" content="Sliders, English cap, presets, solve-for-tokens, A/B compare and exportable recipes — with modelled estimates labelled as modelled.">
@@ -65,6 +65,10 @@ th{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;col
 pre{background:var(--void);border:1px solid var(--hair);border-radius:10px;padding:.9rem;overflow:auto;font-size:.82rem;max-height:340px}
 footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);color:var(--dim);font-size:.9rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chart{display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid var(--hair);margin:.8rem 0 .4rem}
+.chart div{flex:1;background:var(--moss);border-radius:3px 3px 0 0;min-height:2px}
+.chart div.hot{background:var(--terra)}
+.dash-list{padding-left:1.15rem;margin:.5rem 0}.dash-list li{margin:.45rem 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -72,12 +76,63 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
 <a class="skip" href="#main">Skip to Mix Lab</a>
 <header>
   <a class="brand" href="/">Dumbmodel <span>/ Mix Lab</span></a>
-  <nav aria-label="Primary"><a href="/">Home</a><a href="#designer">Designer</a><a href="#export">Export</a><a href="#trust">Trust</a></nav>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="#dashboard">Dashboard</a><a href="#designer">Designer</a><a href="#export">Export</a><a href="#trust">Trust</a></nav>
 </header>
 <main class="wrap" id="main">
-  <p class="kicker">Pretraining mix designer · recipe calculator</p>
-  <h1>Design the mix.<br>See the epoch math.</h1>
+  <p class="kicker">Ossie CC dashboard · pretraining mix designer</p>
+  <h1>Track the crawl.<br>Design the mix.</h1>
   <p class="lede">Move construct weights, cap English, solve for a token budget, compare A/B, and export a shareable recipe. Every scaled number here is a <strong>modelled estimate</strong> from a labelled sample — not a corpus total, not a quality claim, and not an “optimal” mix. No model was trained on these mixes.</p>
+
+  <section class="card" id="dashboard" aria-labelledby="dash-h">
+    <h2 id="dash-h">Ossie CC — project dashboard</h2>
+    <p class="small">Tracking snapshot embedded <strong>Dec 22, 2026, 12:39 PM CST</strong> from the hourly tally (real runner manifests + Drive receipts — no synthetic numbers). This page does not refresh live; <span id="dash-age">snapshot age computed in your browser</span>. Hourly tallies continue on our machines; the next snapshot lands when we republish this page.</p>
+    <div class="stats">
+      <div class="stat"><span>Labels decided</span><b>189,285,121</b><span>+1,569,102 in the last tallied hour</span></div>
+      <div class="stat"><span>WET files done</span><b>8,675 / 100,000</b><span>8.68% of CC-MAIN-2026-47 · +72 last hour</span></div>
+      <div class="stat"><span>Rate (24h)</span><b>1,892 files/day</b><span>41.3M labels/day · Dec 21 12:39 → Dec 22 12:39 CST</span></div>
+      <div class="stat"><span>ETA to 100k (modelled)</span><b>~48–53 days</b><span>at 24h / last-hour rates if they hold; stalls happen (disk + Drive today)</span></div>
+    </div>
+    <div class="bar" role="img" aria-label="WET file progress: 8,675 of 100,000 files, 8.68 percent"><div style="width:8.68%;background:var(--terra)"></div><div style="flex:1;background:var(--void2)"></div></div>
+    <p class="small mono">files ▓ 8.68% · remaining 91,325 files</p>
+
+    <h3>Labels per hour — last 16 tallies</h3>
+    <div id="dash-chart" class="chart" role="img" aria-label="Bar chart of labels added per hour, Dec 21 8:39 PM to Dec 22 12:39 PM CST; dip on Dec 22 morning during disk and Drive stalls, recovering by midday"></div>
+    <p class="small" id="dash-chart-note">Hourly label deltas from tally checkpoints. The Dec 22 morning dip is real: jcd-pc disk full + Drive transport stalls, both cleared by midday.</p>
+
+    <h3>Runners</h3>
+    <div class="scroll"><table>
+      <caption class="sr">Per-runner progress at Dec 22, 2026 12:39 PM CST</caption>
+      <thead><tr><th scope="col">Runner</th><th scope="col">Files done</th><th scope="col">Decisions</th><th scope="col">Segments</th><th scope="col">Active segment</th></tr></thead>
+      <tbody>
+        <tr><td><strong>VM</strong></td><td>4,440</td><td>97,019,873</td><td>14 · 23 · 27 · 32 · 35</td><td>seg 32: 454 / 1,000</td></tr>
+        <tr><td><strong>jcd-main</strong></td><td>2,374</td><td>51,725,376</td><td>40 · 41 · 49 · 65</td><td>seg 65: 388 / 1,000</td></tr>
+        <tr><td><strong>jcd-runb</strong></td><td>1,856</td><td>40,375,413</td><td>72 · 76</td><td>seg 76: 866 / 1,000</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Disjoint segments, overlap 0. Base 164,459 labels / 5 files included in totals. Failed/quarantined files are counted in manifests, not hidden: VM 1,679 failed · 32 quarantined; main 405 · 16; runb 330 · 51.</p>
+
+    <h3>Drive ship (c3) — sole-copy insurance</h3>
+    <div class="bar" role="img" aria-label="Drive c3 receipts verified: 58 of 86 chunks"><div style="width:67.4%;background:var(--mossb)"></div><div style="flex:1;background:var(--void2)"></div></div>
+    <p class="small"><strong>Receipts PASS 58 / 86 chunks</strong> (VM 33/42 · main 12/24 · runb 13/20); 61/86 present on Drive, latest VM chunk 34 uploaded 11:52 AM CST awaiting receipt. Local labels are never pruned before Drive verification.</p>
+
+    <h3>Quality gates — the honest ceiling</h3>
+    <div class="stats">
+      <div class="stat"><span>Human gold labels</span><b>0 / 600</b><span>station + game ready; stamps pending — assignments unvalidated</span></div>
+      <div class="stat"><span>Agreement</span><b>78.5%</b><span>unchanged, no new measurement</span></div>
+      <div class="stat"><span>Keep share (resample)</span><b>93.3%</b><span>295,747-row stratified resample, Dec 22</span></div>
+      <div class="stat"><span>Companions enriched</span><b>43,653</b><span>Dec 21 snapshot value, not rescaled</span></div>
+    </div>
+
+    <h3>Lanes &amp; blockers</h3>
+    <ul class="dash-list">
+      <li><strong>Crawl:</strong> running on 3 runners; jcd-pc disk cleared Dec 22 (172 GiB free, shadow copies capped 30 GB).</li>
+      <li><strong>Ship:</strong> c3 to Drive in progress, 58/86 receipts verified; transport recovered after morning stalls.</li>
+      <li><strong>Blocked — human gold:</strong> 0/600 stamps. No promotion or quality claim until gold exists.</li>
+      <li><strong>Blocked — text/license:</strong> metadata-only until rights call is made; license unknown.</li>
+      <li><strong>GPU lane:</strong> nugatron beacon answering health checks; no queue counts reported — treated as unknown, not zero.</li>
+      <li><strong>Repo:</strong> ossie-cc private, HEAD <span class="mono">eee76d8</span> (PRs #1–4 merged Dec 22; CI red Dec 20, merged on owner word).</li>
+    </ul>
+  </section>
 
   <div class="grid">
     <div>
@@ -391,6 +446,35 @@ $("dl-loader").addEventListener("click", function(){
   '          or datatrove SamplerFilter pipeline over SLICES.")\n';
   download("mixlab_dataloader.py", py, "text/x-python");
 });
+
+/* Dashboard: hourly label deltas from tally checkpoints (real tallies only) */
+(function(){
+  var series = [
+    ["Dec 21 20:39",163079037],["21:39",165394661],["22:39",167337302],["23:39",168910724],
+    ["Dec 22 00:39",170983219],["01:39",172967619],["02:39",174977876],["03:39",176942085],
+    ["04:39",178949388],["05:39",181023521],["06:39",182265557],["08:39",185255871],
+    ["09:39",186364208],["10:39",186625503],["11:39",187716019],["12:39",189285121]
+  ];
+  var deltas = [];
+  for(var i=1;i<series.length;i++){
+    var gapH = (series[i][0]==="08:39") ? 2 : 1; /* 07:39 tally missing: 2h span, shown per-hour */
+    deltas.push([series[i][0], (series[i][1]-series[i-1][1])/gapH]);
+  }
+  var max = Math.max.apply(null, deltas.map(function(d){return d[1]}));
+  var el = $("dash-chart");
+  if(el){
+    el.innerHTML = deltas.map(function(d){
+      var pct = Math.max(2, d[1]/max*100);
+      return '<div class="'+(d[1]===max?"hot":"")+'" style="height:'+pct.toFixed(1)+'%" title="'+d[0]+' CST: +'+fmt(d[1])+' labels/hr"></div>';
+    }).join("");
+  }
+  var age = $("dash-age");
+  if(age){
+    var asOf = new Date(SNAP.counts_as_of), hrs = (Date.now()-asOf.getTime())/36e5;
+    age.textContent = hrs < 1 ? "snapshot is under an hour old"
+      : "snapshot is " + hrs.toFixed(1) + " hours old and getting staler until republished";
+  }
+})();
 /* Restore shared recipe */
 (function(){
   try{
