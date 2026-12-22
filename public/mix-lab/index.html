@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0C110D">
+<title>Mix Lab — pretraining mix designer · Dumbmodel</title>
+<meta name="description" content="Design, compare, share and export a pretraining data mix over a labelled Common Crawl sample. Modelled estimates, honest provenance, metadata-only. No quality or optimal-mix claims.">
+<meta property="og:title" content="Mix Lab — pretraining mix designer">
+<meta property="og:description" content="Sliders, English cap, presets, solve-for-tokens, A/B compare and exportable recipes — with modelled estimates labelled as modelled.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dumbmodel.com/mix-lab">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C110D'/%3E%3Crect x='6' y='18' width='4' height='8' fill='%238A9A8B'/%3E%3Crect x='14' y='11' width='4' height='15' fill='%23C17C60'/%3E%3Crect x='22' y='15' width='4' height='11' fill='%23B9CFBB'/%3E%3C/svg%3E">
+<style>
+:root{--void:#0C110D;--void2:#10160F;--card:#141B13;--paper:#F2EFE4;--dim:#B9BCAF;--moss:#8A9A8B;--mossb:#B9CFBB;--terra:#E09A7C;--hair:#2E3A2C;--amber:#E8C476;--red:#E88A7C;--sans:ui-sans-system,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--paper);font-family:var(--sans);line-height:1.55;overflow-wrap:anywhere}
+a{color:var(--mossb)}:focus-visible{outline:3px solid var(--terra);outline-offset:2px;border-radius:4px}
+.skip{position:fixed;top:.5rem;left:.5rem;z-index:20;background:var(--paper);color:var(--void);padding:.7rem 1rem;transform:translateY(-160%)}.skip:focus{transform:none}
+header{border-bottom:1px solid var(--hair);padding:1rem clamp(1rem,4vw,2.5rem);display:flex;gap:1rem;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.brand{font:700 1.05rem var(--mono);color:var(--paper);text-decoration:none}.brand span{color:var(--terra)}
+nav a{margin-left:1rem;font:400 .9rem var(--mono)}
+.wrap{max-width:1280px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 3rem}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:.4rem 0 .6rem;letter-spacing:-.02em}
+.lede{max-width:72ch;color:var(--dim);font-size:1.08rem}
+.kicker{font:700 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mossb)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:1.25rem;align-items:start;margin-top:1.5rem}
+.grid>*{min-width:0}.card{min-width:0}img,pre,table{max-width:100%}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.25rem}
+.card h2{margin:.1rem 0 .8rem;font-size:1.2rem}.card h3{margin:1rem 0 .5rem;font-size:1rem}
+.small{font-size:.88rem;color:var(--dim)}.mono{font-family:var(--mono)}
+.presets{display:flex;flex-wrap:wrap;gap:.5rem}
+button,.btn{min-height:44px;padding:.55rem .95rem;border-radius:999px;border:1px solid var(--moss);background:transparent;color:var(--paper);font:600 .92rem var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+button:hover,.btn:hover{border-color:var(--mossb);background:var(--void2)}
+button[aria-pressed="true"]{background:var(--terra);border-color:var(--terra);color:#1A120C}
+button.primary{background:var(--terra);border-color:var(--terra);color:#1A120C}
+.row{display:grid;grid-template-columns:150px 1fr 92px;gap:.8rem;align-items:center;padding:.55rem 0;border-bottom:1px dashed var(--hair)}
+@media(max-width:560px){.row{grid-template-columns:1fr 84px}.row label{grid-column:1/-1}}
+.row label{font-weight:650}.row .sub{display:block;font-weight:400;font-size:.8rem;color:var(--dim)}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--terra)}
+input[type=number],select{min-height:44px;width:100%;background:var(--void);color:var(--paper);border:1px solid var(--hair);border-radius:8px;padding:.5rem .6rem;font:400 .95rem var(--mono)}
+.out{font:700 1rem var(--mono);text-align:right}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--hair);margin:.8rem 0}
+.bar div{min-width:0;transition:width .15s}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:right;padding:.5rem .45rem;border-bottom:1px solid var(--hair);vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font:700 .78rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mossb)}
+.scroll{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem}
+.stat{background:var(--void2);border:1px solid var(--hair);border-radius:12px;padding:.85rem}
+.stat b{display:block;font:700 1.35rem var(--mono);margin:.15rem 0}
+.stat span{font-size:.82rem;color:var(--dim)}
+.warn{border-left:4px solid var(--amber);padding:.6rem .9rem;background:rgba(232,196,118,.08);border-radius:0 10px 10px 0;margin:.7rem 0}
+.bad{border-left-color:var(--red);background:rgba(232,138,124,.08)}
+.good{border-left-color:var(--mossb);background:rgba(185,207,187,.08)}
+.trust{position:sticky;top:1rem}
+@media(max-width:900px){.trust{position:static}}
+.trust ul{padding-left:1.15rem;margin:.5rem 0}.trust li{margin:.45rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem}
+.fields label{font-weight:650;font-size:.92rem}.fields .sub{display:block;font-weight:400;color:var(--dim);font-size:.8rem;margin-bottom:.35rem}
+pre{background:var(--void);border:1px solid var(--hair);border-radius:10px;padding:.9rem;overflow:auto;font-size:.82rem;max-height:340px}
+footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);color:var(--dim);font-size:.9rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Mix Lab</a>
+<header>
+  <a class="brand" href="/">Dumbmodel <span>/ Mix Lab</span></a>
+  <nav aria-label="Primary"><a href="/">Home</a><a href="#designer">Designer</a><a href="#export">Export</a><a href="#trust">Trust</a></nav>
+</header>
+<main class="wrap" id="main">
+  <p class="kicker">Pretraining mix designer · recipe calculator</p>
+  <h1>Design the mix.<br>See the epoch math.</h1>
+  <p class="lede">Move construct weights, cap English, solve for a token budget, compare A/B, and export a shareable recipe. Every scaled number here is a <strong>modelled estimate</strong> from a labelled sample — not a corpus total, not a quality claim, and not an “optimal” mix. No model was trained on these mixes.</p>
+
+  <div class="grid">
+    <div>
+      <section class="card" id="designer" aria-labelledby="presets-h">
+        <h2 id="presets-h">1 · Start from a preset</h2>
+        <p class="small">Presets are starting points with stated assumptions — not validated by training.</p>
+        <div class="presets" id="presets" role="group" aria-label="Mix presets"></div>
+        <p class="small" id="preset-note" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="weights-h">
+        <h2 id="weights-h">2 · Construct weights</h2>
+        <p class="small">Weights are normalised to shares summing to 100%. Availability is the Dec 21, 2026 sample distribution scaled to 167,337,302 labels (modelled).</p>
+        <div id="sliders"></div>
+        <div class="bar" id="share-bar" aria-hidden="true"></div>
+        <p class="small mono" id="share-legend"></p>
+
+        <div class="row">
+          <label for="encap">English cap<span class="sub">Max English share of selected rows. Sample English = 46.0%.</span></label>
+          <input type="range" id="encap" min="5" max="90" step="1" value="46">
+          <output class="out" id="encap-out" for="encap">46%</output>
+        </div>
+        <div class="fields" style="margin-top:1rem">
+          <label>Token budget (billions)
+            <span class="sub">Target training tokens for this mix.</span>
+            <input type="number" id="budget" min="0.1" step="1" value="50">
+          </label>
+          <label>Max epochs allowed
+            <span class="sub">Repeats per construct before “infeasible”.</span>
+            <input type="number" id="maxepochs" min="0.1" step="0.5" value="1">
+          </label>
+          <label>Tokens per row (modelled)
+            <span class="sub">529 median words × 1.3 — an assumption, editable.</span>
+            <input type="number" id="tpr" min="50" step="10" value="688">
+          </label>
+        </div>
+        <div class="controls">
+          <button type="button" id="solve" class="primary">Solve for tokens</button>
+          <button type="button" data-budget="10">10B</button>
+          <button type="button" data-budget="50">50B</button>
+          <button type="button" data-budget="100">100B</button>
+          <button type="button" data-budget="500">500B</button>
+        </div>
+        <div id="verdict" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="results-h">
+        <h2 id="results-h">3 · Live shares, rows &amp; tokens <span class="small">(modelled)</span></h2>
+        <div class="stats">
+          <div class="stat"><span>Binding constraint</span><b id="binding">—</b><span id="binding-sub">—</span></div>
+          <div class="stat"><span>Max tokens at max epochs</span><b id="maxtok">—</b><span>modelled ceiling for these shares</span></div>
+          <div class="stat"><span>Est. rows needed</span><b id="rowsneed">—</b><span>at the token budget above</span></div>
+          <div class="stat"><span>English-cap factor</span><b id="enfactor">—</b><span id="enfactor-sub">usable fraction of availability</span></div>
+        </div>
+        <div class="scroll"><table id="results">
+          <caption class="sr">Per-construct modelled shares, availability, rows and epochs</caption>
+          <thead><tr><th scope="col">Construct</th><th scope="col">Share</th><th scope="col">Est. avail. rows</th><th scope="col">Est. avail. tokens</th><th scope="col">Rows needed</th><th scope="col">Epochs</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+        <p class="small">Construct × language is treated as independent in the English-cap math — a modelling assumption, not a measured joint distribution. Sampling error is not yet quantified; do not read these as exact.</p>
+      </section>
+
+      <section class="card" aria-labelledby="ab-h">
+        <h2 id="ab-h">4 · A/B compare</h2>
+        <p class="small">Snapshot the current mix as A, change anything, and read the deltas (current = B).</p>
+        <div class="controls">
+          <button type="button" id="snap-a">Snapshot current as A</button>
+          <button type="button" id="clear-a">Clear A</button>
+        </div>
+        <div id="ab-out"><p class="small">No A snapshot yet.</p></div>
+      </section>
+
+      <section class="card" id="export" aria-labelledby="export-h">
+        <h2 id="export-h">5 · Share &amp; export</h2>
+        <p class="small">The share link encodes the full recipe in the URL. Exports carry the trust warnings with them.</p>
+        <div class="controls">
+          <button type="button" id="copy-link" class="primary">Copy shareable recipe link</button>
+          <button type="button" id="dl-json">Download JSON</button>
+          <button type="button" id="dl-yaml">Download YAML</button>
+          <button type="button" id="dl-loader">Download dataloader (.py)</button>
+        </div>
+        <p class="small" id="share-status" aria-live="polite"></p>
+        <h3>Recipe preview</h3>
+        <pre id="recipe-preview" tabindex="0" aria-label="Recipe JSON preview"></pre>
+      </section>
+    </div>
+
+    <aside class="card trust" id="trust" aria-labelledby="trust-h">
+      <h2 id="trust-h">Trust rail — read this first</h2>
+      <ul>
+        <li><strong>Sample:</strong> 262,939 labelled rows (Dec 21, 2026 snapshot), scaled to 167,337,302 labels. Shares: article 64.9%, page 21.9%, product 6.2%, none 7.0%; English 46.0%; keep 93.0%.</li>
+        <li><strong>Counts snapshot:</strong> 187,716,019 labels · 8,603 / 100,000 WET files · as of Dec 22, 2026, 11:39 AM CST. This page embeds that snapshot; it does not refresh live, and applying Dec 21 shares to newer counts is an estimate.</li>
+        <li><strong>Gold labels: 0.</strong> No human gold labels yet — construct assignments are model/heuristic-labelled and unvalidated against human judgment.</li>
+        <li><strong>Agreement: 78.5%</strong> (unchanged, no new measurement in the Dec 22 snapshot).</li>
+        <li><strong>License: unknown.</strong> Underlying web-text rights are not cleared. You are responsible for rights in any data you train on; Common Crawl terms apply to CC-derived data.</li>
+        <li><strong>Metadata-only.</strong> Mix Lab hosts no underlying text and serves no dataset download. Exports point at your own files / public datasets you choose.</li>
+        <li><strong>No quality / optimal claims.</strong> The solver is constraint arithmetic. Presets are starting points. Nothing here says a mix trains better.</li>
+        <li><strong>Companions cap:</strong> 43,653 rows in the Dec 21 snapshot (world-model companion lane) — a snapshot value, not scaled silently.</li>
+      </ul>
+      <p class="small">Keyboard: every control is a native slider, field or button — Tab through, arrow keys adjust sliders.</p>
+    </aside>
+  </div>
+</main>
+<footer>
+  <span>Mix Lab on <a href="/">dumbmodel.com</a> · modelled estimates, labelled as modelled</span>
+  <span>Snapshot embedded Dec 22, 2026 · gold 0 · license unknown · metadata-only</span>
+</footer>
+
+<script>
+"use strict";
+/* Embedded snapshot — mixlab-data.json (generated 2026-12-22), do not rescale silently.
+   distribution: Dec 21 sample; counts: Dec 22 11:39 CST. */
+var SNAP = {
+  sample_rows: 262939, scaled_total_labels: 167337302, distribution_as_of: "2026-12-21",
+  labels: 187716019, files_done: 8603, files_total: 100000,
+  counts_as_of: "2026-12-22T11:39:00-06:00", agreement_pct: 78.5, gold: 0,
+  keep_share: 0.93, companions_cap_rows: 43653, en_share: 0.46,
+  construct_shares: {article:0.649, page:0.219, product:0.062, none:0.070}
+};
+var CONSTRUCTS = [
+  {id:"article", label:"Article", sub:"long-form article construct", color:"#8A9A8B"},
+  {id:"page", label:"Page", sub:"general web page construct", color:"#B9CFBB"},
+  {id:"product", label:"Product", sub:"product / commerce construct", color:"#E09A7C"},
+  {id:"none", label:"None", sub:"no construct / likely spam-adjacent", color:"#6B7263"}
+];
+var PRESETS = [
+  {name:"Balanced Web", note:"Mirrors the sample distribution. Starting point only.", w:{article:65,page:22,product:6,none:7}, en:46, budget:50},
+  {name:"Article-Heavy", note:"Bets the budget on long-form; watch article epochs bind first.", w:{article:85,page:10,product:3,none:2}, en:50, budget:50},
+  {name:"Multilingual Boost", note:"English cap 25% — availability shrinks; that shrinkage is the point to see.", w:{article:60,page:25,product:8,none:7}, en:25, budget:25},
+  {name:"Product/Commerce", note:"Product upsampled ~5x vs sample share; epochs will bind hard.", w:{article:35,page:30,product:33,none:2}, en:46, budget:10},
+  {name:"World-Model Companions", note:"Companion lane capped at 43,653 snapshot rows; keep none-share explicit, not hidden.", w:{article:55,page:20,product:10,none:15}, en:46, budget:10},
+  {name:"Spam-Free Strict", note:"None = 0 and a tighter English cap. Strictness costs availability.", w:{article:72,page:20,product:8,none:0}, en:40, budget:50}
+];
+var state = {preset:"Balanced Web", w:{article:65,page:22,product:6,none:7}, en:46, budget:50, maxEpochs:1, tpr:688};
+var snapshotA = null;
+var $ = function(id){return document.getElementById(id)};
+function fmt(n){ if(!isFinite(n)) return "∞"; if(n>=1e12) return (n/1e12).toFixed(2)+"T"; if(n>=1e9) return (n/1e9).toFixed(2)+"B"; if(n>=1e6) return (n/1e6).toFixed(1)+"M"; if(n>=1e3) return (n/1e3).toFixed(1)+"K"; return Math.round(n).toLocaleString("en-US"); }
+function enFactor(capPct){
+  var cap = capPct/100, en = SNAP.en_share;
+  if(cap >= en) return 1;
+  if(cap <= 0) return 1-en;
+  return Math.min(1, (1-en)/(1-cap));
+}
+function compute(s){
+  var totalW = CONSTRUCTS.reduce(function(a,c){return a+Math.max(0,s.w[c.id]||0)},0) || 1;
+  var f = enFactor(s.en), budgetTok = s.budget*1e9, rows = {}, binding=null, maxTok=Infinity, totalRows=0;
+  CONSTRUCTS.forEach(function(c){
+    var share = Math.max(0,s.w[c.id]||0)/totalW;
+    var availRows = SNAP.scaled_total_labels * SNAP.construct_shares[c.id] * f;
+    var availTok = availRows * s.tpr;
+    var needTok = budgetTok * share;
+    var needRows = s.tpr>0 ? needTok/s.tpr : 0;
+    var epochs = availRows>0 ? needRows/availRows : (needRows>0?Infinity:0);
+    rows[c.id] = {share:share, availRows:availRows, availTok:availTok, needRows:needRows, needTok:needTok, epochs:epochs};
+    totalRows += needRows;
+    if(share>0){ maxTok = Math.min(maxTok, availTok*s.maxEpochs/share); }
+    if(!binding || epochs > rows[binding].epochs) binding = c.id;
+  });
+  var feasible = isFinite(maxTok) && budgetTok <= maxTok + 1;
+  return {rows:rows, binding:binding, maxTok:maxTok, totalRows:totalRows, enF:f, feasible:feasible, budgetTok:budgetTok};
+}
+function recipe(){
+  var r = compute(state), shares={};
+  CONSTRUCTS.forEach(function(c){ shares[c.id]=+(r.rows[c.id].share*100).toFixed(2); });
+  return {
+    schema:"mixlab.recipe/1", preset:state.preset, weights:state.w, shares_pct:shares,
+    english_cap_pct:state.en, token_budget:state.budget*1e9, max_epochs:state.maxEpochs,
+    tokens_per_row_modelled:state.tpr,
+    modelled:{binding_constraint:r.binding, max_tokens_at_max_epochs:Math.round(r.maxTok),
+      feasible_at_budget:r.feasible, est_rows_needed:Math.round(r.totalRows),
+      english_cap_factor:+r.enF.toFixed(4)},
+    snapshot:{sample_rows:SNAP.sample_rows, scaled_total_labels:SNAP.scaled_total_labels,
+      distribution_as_of:SNAP.distribution_as_of, labels:SNAP.labels,
+      files_done:SNAP.files_done, files_total:SNAP.files_total, counts_as_of:SNAP.counts_as_of,
+      agreement_pct:SNAP.agreement_pct, gold_labels:SNAP.gold},
+    warnings:["Modelled estimates from a 262,939-row labelled sample; not corpus totals.",
+      "Gold labels: 0 — assignments unvalidated against human judgment.",
+      "License unknown — underlying web-text rights not cleared.",
+      "Metadata-only — no underlying text hosted or served.",
+      "No quality/optimal claim — solver is constraint arithmetic; no model trained on this mix.",
+      "Construct x language treated as independent (modelling assumption)."]
+  };
+}
+function render(){
+  var r = compute(state);
+  CONSTRUCTS.forEach(function(c){
+    $("out-"+c.id).textContent = (r.rows[c.id].share*100).toFixed(1)+"%";
+    $("w-"+c.id).value = state.w[c.id];
+  });
+  $("encap").value = state.en; $("encap-out").textContent = state.en+"%";
+  $("budget").value = state.budget; $("maxepochs").value = state.maxEpochs; $("tpr").value = state.tpr;
+  $("share-bar").innerHTML = CONSTRUCTS.map(function(c){
+    return '<div style="width:'+(r.rows[c.id].share*100)+'%;background:'+c.color+'"></div>';
+  }).join("");
+  $("share-legend").textContent = CONSTRUCTS.map(function(c){return c.label+" "+(r.rows[c.id].share*100).toFixed(1)+"%";}).join(" · ")+"  = 100%";
+  var b = CONSTRUCTS.filter(function(c){return c.id===r.binding})[0];
+  $("binding").textContent = b ? b.label : "—";
+  $("binding-sub").textContent = b ? r.rows[b.id].epochs.toFixed(2)+" epochs at budget (modelled)" : "";
+  $("maxtok").textContent = fmt(r.maxTok);
+  $("rowsneed").textContent = fmt(r.totalRows);
+  $("enfactor").textContent = (r.enF*100).toFixed(1)+"%";
+  $("enfactor-sub").textContent = state.en >= 46 ? "cap at/above sample English — no shrink" : "cap below 46% English shrinks usable availability";
+  document.querySelector("#results tbody").innerHTML = CONSTRUCTS.map(function(c){
+    var x=r.rows[c.id];
+    return "<tr><td><strong>"+c.label+"</strong></td><td>"+(x.share*100).toFixed(1)+"%</td><td>"+fmt(x.availRows)+"</td><td>"+fmt(x.availTok)+"</td><td>"+fmt(x.needRows)+"</td><td>"+(isFinite(x.epochs)?x.epochs.toFixed(2):"∞")+"</td></tr>";
+  }).join("");
+  var v = $("verdict");
+  if(r.feasible){
+    v.innerHTML = '<div class="warn good"><strong>Feasible (modelled):</strong> '+fmt(r.budgetTok)+' tokens fits within '+state.maxEpochs+' epoch(s); ceiling ≈ '+fmt(r.maxTok)+' tokens, binding on <strong>'+(b?b.label:"—")+'</strong>.</div>';
+  } else {
+    v.innerHTML = '<div class="warn bad"><strong>Infeasible at '+state.maxEpochs+' epoch(s) (modelled):</strong> '+fmt(r.budgetTok)+' tokens exceeds the ≈ '+fmt(r.maxTok)+'-token ceiling; <strong>'+(b?b.label:"—")+'</strong> binds at '+(b?r.rows[b.id].epochs.toFixed(2):"∞")+' epochs. Lower the budget, allow more epochs, or shift weight off the binding construct.</div>';
+  }
+  document.querySelectorAll("#presets button").forEach(function(btn){
+    btn.setAttribute("aria-pressed", btn.dataset.name===state.preset ? "true":"false");
+  });
+  $("recipe-preview").textContent = JSON.stringify(recipe(), null, 2);
+  renderAB(r);
+}
+function renderAB(r){
+  var out = $("ab-out");
+  if(!snapshotA){ out.innerHTML = '<p class="small">No A snapshot yet.</p>'; return; }
+  var a = compute(snapshotA);
+  var html = '<div class="scroll"><table><caption class="sr">A/B comparison</caption><thead><tr><th scope="col">Construct</th><th scope="col">A share</th><th scope="col">B share</th><th scope="col">Δ share</th><th scope="col">A epochs</th><th scope="col">B epochs</th></tr></thead><tbody>';
+  CONSTRUCTS.forEach(function(c){
+    var d = (r.rows[c.id].share - a.rows[c.id].share)*100;
+    html += "<tr><td><strong>"+c.label+"</strong></td><td>"+(a.rows[c.id].share*100).toFixed(1)+"%</td><td>"+(r.rows[c.id].share*100).toFixed(1)+"%</td><td>"+(d>=0?"+":"")+d.toFixed(1)+"pp</td><td>"+a.rows[c.id].epochs.toFixed(2)+"</td><td>"+r.rows[c.id].epochs.toFixed(2)+"</td></tr>";
+  });
+  html += '</tbody></table></div><p class="small">A: '+snapshotA.preset+', '+snapshotA.budget+'B tokens, English cap '+snapshotA.en+'%, ceiling ≈ '+fmt(a.maxTok)+' (modelled). B ceiling ≈ '+fmt(r.maxTok)+'.</p>';
+  out.innerHTML = html;
+}
+/* Build controls */
+$("presets").innerHTML = PRESETS.map(function(p){
+  return '<button type="button" data-name="'+p.name+'" aria-pressed="false">'+p.name+'</button>';
+}).join("");
+$("sliders").innerHTML = CONSTRUCTS.map(function(c){
+  return '<div class="row"><label for="w-'+c.id+'">'+c.label+'<span class="sub">'+c.sub+' · sample '+(SNAP.construct_shares[c.id]*100).toFixed(1)+'%</span></label>'+
+    '<input type="range" id="w-'+c.id+'" min="0" max="100" step="1" value="'+state.w[c.id]+'" aria-label="'+c.label+' weight">'+
+    '<output class="out" id="out-'+c.id+'" for="w-'+c.id+'"></output></div>';
+}).join("");
+document.querySelectorAll("#presets button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var p = PRESETS.filter(function(x){return x.name===btn.dataset.name})[0];
+    state.preset=p.name; state.w=Object.assign({},p.w); state.en=p.en; state.budget=p.budget;
+    $("preset-note").textContent = p.name+": "+p.note;
+    render();
+  });
+});
+CONSTRUCTS.forEach(function(c){
+  $("w-"+c.id).addEventListener("input", function(e){ state.w[c.id]=+e.target.value; state.preset="Custom"; render(); });
+});
+$("encap").addEventListener("input", function(e){ state.en=+e.target.value; render(); });
+$("budget").addEventListener("input", function(e){ state.budget=Math.max(0,+e.target.value||0); render(); });
+$("maxepochs").addEventListener("input", function(e){ state.maxEpochs=Math.max(0.1,+e.target.value||1); render(); });
+$("tpr").addEventListener("input", function(e){ state.tpr=Math.max(1,+e.target.value||688); render(); });
+document.querySelectorAll("[data-budget]").forEach(function(btn){
+  btn.addEventListener("click", function(){ state.budget=+btn.dataset.budget; render(); });
+});
+$("solve").addEventListener("click", function(){
+  var r=compute(state);
+  if(!r.feasible && isFinite(r.maxTok)){
+    state.budget = Math.max(0.1, Math.floor(r.maxTok/1e8)/10);
+    $("share-status").textContent = "Solved down to the modelled ceiling: budget set to "+state.budget+"B tokens at "+state.maxEpochs+" epoch(s).";
+  } else {
+    $("share-status").textContent = "Already feasible (modelled) — ceiling ≈ "+fmt(r.maxTok)+" tokens.";
+  }
+  render();
+});
+$("snap-a").addEventListener("click", function(){
+  snapshotA = JSON.parse(JSON.stringify(state)); render();
+});
+$("clear-a").addEventListener("click", function(){ snapshotA=null; render(); });
+function shareURL(){
+  var enc = btoa(unescape(encodeURIComponent(JSON.stringify(state)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return location.origin + location.pathname + "?r=" + enc;
+}
+$("copy-link").addEventListener("click", function(){
+  var url = shareURL();
+  history.replaceState(null,"",url);
+  function done(){ $("share-status").textContent = "Recipe link copied: "+url; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done, function(){ $("share-status").textContent = "Copy this recipe link: "+url; });
+  } else { $("share-status").textContent = "Copy this recipe link: "+url; }
+});
+function download(name, text, type){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:type})); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+$("dl-json").addEventListener("click", function(){ download("mixlab-recipe.json", JSON.stringify(recipe(),null,2)+"\n", "application/json"); });
+$("dl-yaml").addEventListener("click", function(){
+  var r=recipe(), y="# Mix Lab recipe — modelled estimates; gold 0; license unknown; metadata-only; no quality/optimal claim\n";
+  y+="schema: "+r.schema+"\npreset: "+JSON.stringify(r.preset)+"\nenglish_cap_pct: "+r.english_cap_pct+"\ntoken_budget: "+r.token_budget+"\nmax_epochs: "+r.max_epochs+"\ntokens_per_row_modelled: "+r.tokens_per_row_modelled+"\nshares_pct:\n";
+  CONSTRUCTS.forEach(function(c){ y+="  "+c.id+": "+r.shares_pct[c.id]+"\n"; });
+  y+="modelled:\n  binding_constraint: "+r.modelled.binding_constraint+"\n  max_tokens_at_max_epochs: "+r.modelled.max_tokens_at_max_epochs+"\n  feasible_at_budget: "+r.modelled.feasible_at_budget+"\nsnapshot:\n  sample_rows: "+r.snapshot.sample_rows+"\n  labels: "+r.snapshot.labels+"\n  counts_as_of: "+JSON.stringify(r.snapshot.counts_as_of)+"\n  gold_labels: 0\nwarnings:\n";
+  r.warnings.forEach(function(w){ y+="  - "+JSON.stringify(w)+"\n"; });
+  download("mixlab-recipe.yaml", y, "text/yaml");
+});
+$("dl-loader").addEventListener("click", function(){
+  var r=recipe();
+  var py = '# Mix Lab dataloader spec — modelled estimates; gold 0; license unknown;\n# metadata-only; no quality/optimal claim. Point SLICES at YOUR files/datasets.\n'+
+  'import json, random\n\nRECIPE = '+JSON.stringify(r,null,2)+'\n\n'+
+  '# Map each construct to your own JSONL/parquet paths (placeholders only).\n'+
+  'SLICES = {c: f"YOUR_PATH/{c}.jsonl" for c in RECIPE["shares_pct"]}\n\n'+
+  'def mix_plan():\n    """Rows to draw per construct at the recipe token budget (modelled)."""\n'+
+  '    tpr = RECIPE["tokens_per_row_modelled"]\n'+
+  '    return {c: int(RECIPE["token_budget"] * pct / 100 / tpr)\n            for c, pct in RECIPE["shares_pct"].items()}\n\n'+
+  'if __name__ == "__main__":\n    random.seed(42)  # explicit seed: recipe reproduces weights/plan, not data order\n'+
+  '    print(json.dumps(mix_plan(), indent=2))\n'+
+  '    print("Next: feed these per-slice row counts to your HF datasets interleave\n'+
+  '          or datatrove SamplerFilter pipeline over SLICES.")\n';
+  download("mixlab_dataloader.py", py, "text/x-python");
+});
+/* Restore shared recipe */
+(function(){
+  try{
+    var m = /[?&]r=([A-Za-z0-9_-]+)/.exec(location.search);
+    if(m){
+      var s = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));
+      if(s && s.w){ state = Object.assign(state, s); state.w = Object.assign({article:0,page:0,product:0,none:0}, s.w); }
+    }
+  }catch(e){ /* malformed recipe: keep defaults, never fabricate */ }
+  var p = PRESETS.filter(function(x){return x.name===state.preset})[0];
+  $("preset-note").textContent = p ? (p.name+": "+p.note) : "Custom recipe loaded from link.";
+  render();
+})();
+</script>
+</body>
+</html>
