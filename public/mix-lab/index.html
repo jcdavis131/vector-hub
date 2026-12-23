@@ -6,9 +6,12 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0C110D">
 <title>Mix Lab — Ossie CC dashboard + pretraining mix designer · Dumbmodel</title>
-<meta name="description" content="Design, compare, share and export a pretraining data mix over a labelled Common Crawl sample. Modelled estimates, honest provenance, metadata-only. No quality or optimal-mix claims.">
-<meta property="og:title" content="Mix Lab — pretraining mix designer">
-<meta property="og:description" content="Sliders, English cap, presets, solve-for-tokens, A/B compare and exportable recipes — with modelled estimates labelled as modelled.">
+<meta name="description" content="Ossie CC is curating Common Crawl (CC-MAIN-2026-47) into labelled pretraining data. See dated progress, blockers and quality gates, then design and export a modelled data mix. Metadata-only; gold labels 0; no quality or optimal-mix claims.">
+<meta property="og:title" content="Mix Lab — Ossie CC dashboard + pretraining mix designer">
+<meta property="og:description" content="Dated Ossie CC curation progress (not live) plus a mix designer over a labelled Common Crawl sample. Modelled estimates labelled as modelled; gold 0; metadata-only.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mix Lab — Ossie CC dashboard + pretraining mix designer">
+<meta name="twitter:description" content="See how far Common Crawl curation has got, what is blocked, and design a modelled pretraining mix. Snapshot-dated, not live.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dumbmodel.com/mix-lab">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C110D'/%3E%3Crect x='6' y='18' width='4' height='8' fill='%238A9A8B'/%3E%3Crect x='14' y='11' width='4' height='15' fill='%23C17C60'/%3E%3Crect x='22' y='15' width='4' height='11' fill='%23B9CFBB'/%3E%3C/svg%3E">
@@ -69,6 +72,14 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
 .chart div{flex:1;background:var(--moss);border-radius:3px 3px 0 0;min-height:2px}
 .chart div.hot{background:var(--terra)}
 .dash-list{padding-left:1.15rem;margin:.5rem 0}.dash-list li{margin:.45rem 0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0 .8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--hair);border-radius:999px;padding:.32rem .7rem;font:600 .82rem var(--mono);color:var(--dim)}
+.chips strong{color:var(--paper)}
+.read-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin:.8rem 0}
+.read-grid div{background:var(--void2);border:1px solid var(--hair);border-radius:12px;padding:.8rem}
+.read-grid h3{margin:.1rem 0 .35rem}
+.steps{padding-left:1.3rem;margin:.5rem 0}.steps li{margin:.4rem 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -81,11 +92,28 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
 <main class="wrap" id="main">
   <p class="kicker">Ossie CC dashboard · pretraining mix designer</p>
   <h1>Track the crawl.<br>Design the mix.</h1>
-  <p class="lede">Move construct weights, cap English, solve for a token budget, compare A/B, and export a shareable recipe. Every scaled number here is a <strong>modelled estimate</strong> from a labelled sample — not a corpus total, not a quality claim, and not an “optimal” mix. No model was trained on these mixes.</p>
+  <p class="lede"><strong>Ossie CC is curating Common Crawl</strong> (CC-MAIN-2026-47) into labelled pretraining data — deciding, page by page, what each document is and whether to keep it. This page does two jobs: show how far that curation had got at the last published snapshot, blockers included, and let you design a pretraining data mix from the labelled sample. Every scaled number in the designer is a <strong>modelled estimate</strong> — not a corpus total, not a quality claim, and not an “optimal” mix. No model was trained on these mixes.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="#dashboard">See curation progress ↓</a>
+    <a class="btn" href="#designer">Design a mix ↓</a>
+    <a class="btn" href="#trust">What we can’t claim yet</a>
+  </div>
+  <ul class="chips" aria-label="Snapshot facts">
+    <li>Snapshot <strong>Dec 22, 2026 · 12:39 PM CST</strong></li>
+    <li><strong>Not live</strong> — dated, age shown below</li>
+    <li>Human gold <strong>0 / 600</strong></li>
+    <li><strong>Metadata-only</strong> · license unknown</li>
+  </ul>
 
   <section class="card" id="dashboard" aria-labelledby="dash-h">
     <h2 id="dash-h">Ossie CC — project dashboard</h2>
     <p class="small">Tracking snapshot embedded <strong>Dec 22, 2026, 12:39 PM CST</strong> from the hourly tally (real runner manifests + Drive receipts — no synthetic numbers). This page does not refresh live; <span id="dash-age">snapshot age computed in your browser</span>. Hourly tallies continue on our machines; the next snapshot lands when we republish this page.</p>
+    <div class="warn" id="stale-banner" role="status"><strong>Dated snapshot — not current progress.</strong> Counts below were true at Dec 22, 2026, 12:39 PM CST. Work has continued since; do not quote these as today’s totals without the date.</div>
+    <div class="read-grid" aria-label="How to read this page">
+      <div><h3>Exact at snapshot</h3><p class="small">Labels, files, runner and Drive-receipt counts — tallied from manifests at the date above.</p></div>
+      <div><h3>Modelled</h3><p class="small">ETA, mix shares, rows and tokens — arithmetic over a 295,747-row sample. Labelled modelled wherever they appear.</p></div>
+      <div><h3>Unknown</h3><p class="small">Human gold (0), license, and anything with no measurement. Shown as unknown, never as zero or “fine”.</p></div>
+    </div>
     <div class="stats">
       <div class="stat"><span>Labels decided</span><b>189,285,121</b><span>+1,569,102 in the last tallied hour</span></div>
       <div class="stat"><span>WET files done</span><b>8,675 / 100,000</b><span>8.68% of CC-MAIN-2026-47 · +72 last hour</span></div>
@@ -138,7 +166,7 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
     <div>
       <section class="card" id="designer" aria-labelledby="presets-h">
         <h2 id="presets-h">1 · Start from a preset</h2>
-        <p class="small">Presets are starting points with stated assumptions — not validated by training.</p>
+        <p class="small"><strong>60-second path:</strong> pick a preset → read the feasible/infeasible verdict in step 2 → copy the share link in step 5. Everything updates as you move a slider; nothing is uploaded. Presets are starting points with stated assumptions — not validated by training.</p>
         <div class="presets" id="presets" role="group" aria-label="Mix presets"></div>
         <p class="small" id="preset-note" aria-live="polite"></p>
       </section>
@@ -151,7 +179,7 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
         <p class="small mono" id="share-legend"></p>
 
         <div class="row">
-          <label for="encap">English cap<span class="sub">Max English share of selected rows. Sample English = 46.0%.</span></label>
+          <label for="encap">English cap<span class="sub">Max English share of selected rows. Sample English = 45.8%.</span></label>
           <input type="range" id="encap" min="5" max="90" step="1" value="46">
           <output class="out" id="encap-out" for="encap">46%</output>
         </div>
@@ -180,7 +208,7 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
       </section>
 
       <section class="card" aria-labelledby="results-h">
-        <h2 id="results-h">3 · Live shares, rows &amp; tokens <span class="small">(modelled)</span></h2>
+        <h2 id="results-h">3 · Shares, rows &amp; tokens <span class="small">(modelled, updates as you drag)</span></h2>
         <div class="stats">
           <div class="stat"><span>Binding constraint</span><b id="binding">—</b><span id="binding-sub">—</span></div>
           <div class="stat"><span>Max tokens at max epochs</span><b id="maxtok">—</b><span>modelled ceiling for these shares</span></div>
@@ -215,6 +243,13 @@ footer{border-top:1px solid var(--hair);padding:1.2rem clamp(1rem,4vw,2.5rem);co
           <button type="button" id="dl-loader">Download dataloader (.py)</button>
         </div>
         <p class="small" id="share-status" aria-live="polite"></p>
+        <h3>After you export — your handover checklist</h3>
+        <ol class="steps">
+          <li><strong>Keep the warnings with the recipe.</strong> JSON/YAML/dataloader exports already carry them; don’t strip them when you share.</li>
+          <li><strong>Cite the snapshot, not “today”:</strong> “Mix Lab recipe over the Dec 22, 2026 Ossie CC snapshot (189,285,121 labels, 8,675/100,000 WET files; 295,747-row resample; gold 0).”</li>
+          <li><strong>Point the dataloader at your own files.</strong> Mix Lab hosts no text and serves no dataset; rights in your data are yours to clear (license here: unknown).</li>
+          <li><strong>Treat feasibility as arithmetic.</strong> “Feasible (modelled)” means the rows exist at your epoch cap — not that the mix trains well. That claim needs gold labels and training runs we have not done.</li>
+        </ol>
         <h3>Recipe preview</h3>
         <pre id="recipe-preview" tabindex="0" aria-label="Recipe JSON preview"></pre>
       </section>
@@ -473,6 +508,15 @@ $("dl-loader").addEventListener("click", function(){
     var asOf = new Date(SNAP.counts_as_of), hrs = (Date.now()-asOf.getTime())/36e5;
     age.textContent = hrs < 1 ? "snapshot is under an hour old"
       : "snapshot is " + hrs.toFixed(1) + " hours old and getting staler until republished";
+    var banner = $("stale-banner");
+    if(banner && hrs > 6){
+      banner.innerHTML = "<strong>Stale snapshot (" + hrs.toFixed(1) + " hours old) — not current progress.</strong> " +
+        "Counts below were true at Dec 22, 2026, 12:39 PM CST and have been superseded on our machines since. " +
+        "Quote them only with that date; the next snapshot lands when this page is republished.";
+    } else if(banner && hrs > 1.5){
+      banner.innerHTML = "<strong>Ageing snapshot (" + hrs.toFixed(1) + " hours old).</strong> " +
+        "Counts below were true at Dec 22, 2026, 12:39 PM CST, not at the moment you are reading this.";
+    }
   }
 })();
 /* Restore shared recipe */
