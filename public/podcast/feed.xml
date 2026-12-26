@@ -12,6 +12,8 @@
       <itunes:name>Cameron Davis</itunes:name>
       <itunes:email>jcdavis131@gmail.com</itunes:email>
     </itunes:owner>
+    <itunes:image href="https://dumbmodel.com/podcast/cover.jpg" />
+    <image><url>https://dumbmodel.com/podcast/cover.jpg</url><title>Port Aransas Daily Fishing Report</title><link>https://dumbmodel.com/podcast/feed.xml</link></image>
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Sports" />
     <lastBuildDate>Sat, 26 Dec 2026 15:11:46 +0000</lastBuildDate>
