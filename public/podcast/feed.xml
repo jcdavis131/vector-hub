@@ -24,7 +24,7 @@
     <itunes:category text="Sports">
       <itunes:category text="Outdoor" />
     </itunes:category>
-    <lastBuildDate>Sun, 27 Dec 2026 12:20:47 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 18:48:29 +0000</lastBuildDate>
     <item>
       <title>Evening Wrap — Aug 15, 2026</title>
       <description>6-voice evening wrap: work shipped, industry moves, markets close, MLB/WNBA finals, puzzle</description>
@@ -863,6 +863,18 @@
       <itunes:episode>70</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:duration>545</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Port Aransas Daily Fishing Report — Midday Update, Sunday, December 27, 2026</title>
+      <description>Scout and Jordan with the Sunday midday update for Port Aransas: bay advisory expired at noon, fish protected water 1:00-4:30 PM on the incoming tide, small live shrimp tight to the Roberts Point pilings for sheepshead, wind easing, Monday lighter.</description>
+      <guid isPermaLink="true">https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-967a4b50-5b7c-41fa-b900-40db132ba7c6.mp3</guid>
+      <pubDate>Sun, 27 Dec 2026 18:46:51 +0000</pubDate>
+      <enclosure url="https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-967a4b50-5b7c-41fa-b900-40db132ba7c6.mp3" length="4612734" type="audio/mpeg" />
+      <itunes:author>Cameron Davis</itunes:author>
+      <itunes:episode>71</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>287</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
