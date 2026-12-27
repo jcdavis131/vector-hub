@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>Austin Daily Sky and Creek Report</title>
+    <link>https://dumbmodel.com/podcast/austin/feed.xml</link>
+    <atom:link href="https://dumbmodel.com/podcast/austin/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Daily Austin, Texas weather, nature and local news — sky, creek and city, from Scout with Cameron.</description>
+    <language>en-us</language>
+    <managingEditor>jcdavis131@gmail.com (Cameron Davis)</managingEditor>
+    <webMaster>jcdavis131@gmail.com (Cameron Davis)</webMaster>
+    <itunes:author>Cameron Davis</itunes:author>
+    <itunes:owner>
+      <itunes:name>Cameron Davis</itunes:name>
+      <itunes:email>jcdavis131@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://dumbmodel.com/podcast/austin/cover.jpg" />
+    <image>
+      <url>https://dumbmodel.com/podcast/austin/cover.jpg</url>
+      <title>Austin Daily Sky and Creek Report</title>
+      <link>https://dumbmodel.com/podcast/austin/feed.xml</link>
+    </image>
+    <itunes:type>serial</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="News">
+      <itunes:category text="Daily News" />
+    </itunes:category>
+    <itunes:category text="Science">
+      <itunes:category text="Nature" />
+    </itunes:category>
+    <lastBuildDate>Sun, 27 Dec 2026 14:17:16 +0000</lastBuildDate>
+    <item>
+      <title>Austin Daily Sky and Creek Report — Sunday, December 27, 2026</title>
+      <description>Scout and Alex with Austin weather, nature and local news: sunny 63, Bonaparte's gulls on Lady Bird Lake, tree recycling and New Year's Eve plans.</description>
+      <guid isPermaLink="true">https://muse.ai/podcasts/media/388819854325026/4107b1b5-c00c-4c07-911d-5334db5d653b/ep-3cff5a64-a3c1-41a4-b2be-2588e611e91b.mp3</guid>
+      <pubDate>Sun, 27 Dec 2026 14:17:01 +0000</pubDate>
+      <enclosure url="https://muse.ai/podcasts/media/388819854325026/4107b1b5-c00c-4c07-911d-5334db5d653b/ep-3cff5a64-a3c1-41a4-b2be-2588e611e91b.mp3" length="6191742" type="audio/mpeg" />
+      <itunes:author>Cameron Davis</itunes:author>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>385</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
