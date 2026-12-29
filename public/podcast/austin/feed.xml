@@ -27,7 +27,7 @@
     <itunes:category text="Science">
       <itunes:category text="Nature" />
     </itunes:category>
-    <lastBuildDate>Mon, 28 Dec 2026 12:56:54 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:56:17 +0000</lastBuildDate>
     <item>
       <title>Austin Daily Sky and Creek Report — Sunday, December 27, 2026</title>
       <description>Scout and Alex with Austin weather, nature and local news: sunny 63, Bonaparte's gulls on Lady Bird Lake, tree recycling and New Year's Eve plans.</description>
@@ -62,6 +62,18 @@
       <itunes:episode>3</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:duration>389</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Austin Daily Sky and Creek Report — Tuesday, December 29, 2026</title>
+      <description>Scout and Alex with Tuesday in Austin: a mid-thirties start warming to the upper fifties, a late-morning Barton Creek and Butler Trail window, American coots on Lady Bird Lake, a cedar pollen surge, free downtown lunch music, Texas women over Harvard, and New Year's Eve planning for Auditorium Shores.</description>
+      <guid isPermaLink="true">https://muse.ai/podcasts/media/388819854325026/4107b1b5-c00c-4c07-911d-5334db5d653b/ep-7f363266-f01f-4ec4-907c-52946487d6ea.mp3</guid>
+      <pubDate>Tue, 29 Dec 2026 12:56:07 +0000</pubDate>
+      <enclosure url="https://muse.ai/podcasts/media/388819854325026/4107b1b5-c00c-4c07-911d-5334db5d653b/ep-7f363266-f01f-4ec4-907c-52946487d6ea.mp3" length="6226302" type="audio/mpeg" />
+      <itunes:author>Cameron Davis</itunes:author>
+      <itunes:episode>4</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>387</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
