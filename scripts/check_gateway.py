@@ -117,6 +117,16 @@ FORBIDDEN_JSON = (
 # re-baseline — confirm the 12,966 count stays, or reword the Hoops copy.
 VERIFIED_COUNT_CLAIMS = {
     "12,966": "hoops: 12,966 player-seasons = the 12,966x64 MTNN embedding asset served at the pinned vector-hoops evidence URL",
+    # Hero legend cluster sizes: seasons per k-means k=8 cluster in
+    # vector-hoops assets/projections/embed3d.json (built 2026-10-20);
+    # reproduce with scripts/render_hero.py --callouts. They sum to 12,966.
+    "1,748": "hero legend: playmaking + steals cluster seasons (embed3d c0)",
+    "2,003": "hero legend: three-point volume + accuracy cluster seasons (embed3d c1)",
+    "1,713": "hero legend: offensive glass + rim protection cluster seasons (embed3d c2)",
+    "1,381": "hero legend: low finishing + low on/off cluster seasons (embed3d c3)",
+    "1,963": "hero legend: rebounding, low shot volume cluster seasons (embed3d c4)",
+    "1,757": "hero legend: shot volume + three-point volume cluster seasons (embed3d c5)",
+    "1,530": "hero legend: defensive glass + rim pressure cluster seasons (embed3d c6)",
 }
 COMMA_COUNT_PATTERN = FORBIDDEN_JSON[0]
 UTC_TIMESTAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")

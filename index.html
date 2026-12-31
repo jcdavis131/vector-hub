@@ -100,11 +100,65 @@ h1 .terra { color:var(--terra); }
 }
 
 .hero-figure { margin:0 0 2.5rem; }
+.hero-stage { position:relative; }
 .hero-figure img {
   display:block; width:100%; height:auto;
   border:1px solid var(--hairline); border-radius:1rem;
   background:var(--void-2);
   aspect-ratio:16/9;
+}
+/* Named callouts pinned to real dots in the hero render. Positions are
+   projected from vector-hoops assets/projections/embed3d.json with the
+   same math as scripts/render_hero.py (see --callouts there); cluster
+   names are each k-means cluster's average stat profile, not vibes. */
+.callout { position:absolute; z-index:1; pointer-events:none;
+  animation:callout-in .45s ease-out both; }
+.callout:nth-of-type(2) { animation-delay:.12s; }
+.callout:nth-of-type(3) { animation-delay:.24s; }
+@keyframes callout-in { from { opacity:0; } to { opacity:1; } }
+.callout__dot {
+  position:absolute; left:-7px; top:-7px; width:14px; height:14px;
+  border-radius:50%; border:2px solid var(--paper);
+  box-shadow:0 0 0 2px rgba(12,17,13,.85);
+}
+.callout__label {
+  position:absolute; white-space:nowrap;
+  padding:.35rem .55rem; border:1px solid var(--hairline); border-radius:.5rem;
+  background:rgba(12,17,13,.88); color:var(--paper);
+  font:600 .78rem/1.35 var(--font-mono);
+}
+.callout__label small { display:block; color:var(--paper-dim); font-weight:400; }
+.callout--korver { left:57%; top:25.5%; }
+.callout--korver .callout__dot { background:#D55E00; }
+.callout--korver .callout__label { left:14px; top:-14px; }
+.callout--wallace { left:36.1%; top:67.6%; }
+.callout--wallace .callout__dot { background:#009E73; }
+.callout--wallace .callout__label { right:14px; top:-14px; text-align:right; }
+.callout--lebron { left:54.9%; top:66.9%; }
+.callout--lebron .callout__dot { background:#F0E442; }
+.callout--lebron .callout__label { left:14px; top:6px; }
+.legend { margin-top:1rem; }
+.legend__title {
+  margin:0 0 .6rem; color:var(--moss);
+  font:700 .72rem/1.4 var(--font-mono); letter-spacing:.14em; text-transform:uppercase;
+}
+.legend__grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:.45rem 1.25rem; margin:0; padding:0; list-style:none;
+  font:400 .85rem/1.45 var(--font-mono); color:var(--paper-dim);
+}
+.legend__grid li { display:flex; align-items:baseline; gap:.55rem; }
+.legend__swatch {
+  flex:none; width:.72rem; height:.72rem; border-radius:50%;
+  transform:translateY(.08rem);
+}
+.legend__n { margin-left:auto; color:var(--moss); white-space:nowrap; }
+.legend__note { margin:.7rem 0 0; color:var(--paper-dim); font-size:.85rem; }
+@media (max-width:36rem) {
+  .callout__label { font-size:.68rem; padding:.25rem .4rem; }
+  .callout__label small { display:none; }
+  .callout--wallace .callout__label { right:auto; left:-12px; top:-36px; text-align:left; }
+  .legend__grid { grid-template-columns:minmax(0,1fr); }
 }
 
 .cta-row { margin:0 0 3rem; }
@@ -162,15 +216,34 @@ footer a { color:var(--moss-bright); }
     <p class="lede">Every NBA player-season, mapped by how they play. The closer two dots sit, the more alike their games.</p>
 
     <figure class="hero-figure">
-      <img src="/assets/hero-atlas.png" width="1600" height="900"
-           alt="3D point cloud of 12,966 NBA player-seasons, colored by playing-style cluster">
+      <div class="hero-stage">
+        <img src="/assets/hero-atlas.png" width="1600" height="900"
+             alt="3D point cloud of 12,966 NBA player-seasons, colored by playing-style cluster, with three seasons called out: Kyle Korver 2014-15, Ben Wallace 2002-03, and LeBron James 2012-13">
+        <span class="callout callout--korver" aria-hidden="true"><span class="callout__dot"></span><span class="callout__label">Kyle Korver &rsquo;14&ndash;15<small>three-point volume + accuracy</small></span></span>
+        <span class="callout callout--wallace" aria-hidden="true"><span class="callout__dot"></span><span class="callout__label">Ben Wallace &rsquo;02&ndash;03<small>offensive glass + rim protection</small></span></span>
+        <span class="callout callout--lebron" aria-hidden="true"><span class="callout__dot"></span><span class="callout__label">LeBron James &rsquo;12&ndash;13<small>scoring volume + shot volume</small></span></span>
+      </div>
+      <figcaption class="legend">
+        <p class="legend__title">Color = playing-style cluster</p>
+        <ul class="legend__grid">
+          <li><span class="legend__swatch" style="background:#0072B2"></span>Playmaking + steals<span class="legend__n">1,748</span></li>
+          <li><span class="legend__swatch" style="background:#D55E00"></span>Three-point volume + accuracy<span class="legend__n">2,003</span></li>
+          <li><span class="legend__swatch" style="background:#009E73"></span>Offensive glass + rim protection<span class="legend__n">1,713</span></li>
+          <li><span class="legend__swatch" style="background:#CC79A7"></span>Low finishing + low on/off<span class="legend__n">1,381</span></li>
+          <li><span class="legend__swatch" style="background:#56B4E9"></span>Rebounding, low shot volume<span class="legend__n">1,963</span></li>
+          <li><span class="legend__swatch" style="background:#E69F00"></span>Shot volume + three-point volume<span class="legend__n">1,757</span></li>
+          <li><span class="legend__swatch" style="background:#8A9A8B"></span>Defensive glass + rim pressure<span class="legend__n">1,530</span></li>
+          <li><span class="legend__swatch" style="background:#F0E442"></span>Scoring volume + shot volume<span class="legend__n">871</span></li>
+        </ul>
+        <p class="legend__note">Eight k-means clusters over the model&rsquo;s 64 dimensions; each name is that cluster&rsquo;s average stat profile, and the number is its seasons. The orange cloud up top is the shooters &mdash; Korver &rsquo;14&ndash;15 sits in it.</p>
+      </figcaption>
     </figure>
 
     <p class="cta-row">
       <a class="btn-play" href="https://hoops.dumbmodel.com/play.html">Play <span class="arrow" aria-hidden="true">&rarr;</span></a>
     </p>
 
-    <p class="footnote">12,966 NBA player-seasons, one model (MTNN v5, 64 dimensions). This map measures how players play, not how good they are.</p>
+    <p class="footnote">12,966 NBA player-seasons, 1996&ndash;97 to 2025&ndash;26, one model (MTNN v5, 64 dimensions). Atlas data built 2026-10-20. This map measures how players play, not how good they are.</p>
   </div>
 </main>
 <footer>

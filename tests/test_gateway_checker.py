@@ -217,8 +217,8 @@ class GatewayCheckerAdversarialTests(unittest.TestCase):
 
     def test_rejects_unverified_count_on_page(self) -> None:
         errors = self.page_errors(lambda page: page.replace(
-            "12,966 NBA player-seasons, one model",
-            "99,999 NBA player-seasons, one model", 1))
+            "12,966 NBA player-seasons, 1996",
+            "99,999 NBA player-seasons, 1996", 1))
         self.assertTrue(any("static product truth" in e for e in errors), errors)
 
     def test_rejects_javascript_on_landing(self) -> None:
