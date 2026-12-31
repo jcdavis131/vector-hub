@@ -161,7 +161,7 @@ h1 .terra { color:var(--terra); }
   .legend__grid { grid-template-columns:minmax(0,1fr); }
 }
 
-.cta-row { margin:0 0 3rem; }
+.cta-row { margin:0 0 2.5rem; }
 .btn-play {
   min-width:44px; min-height:56px;
   padding:.9rem 2.5rem;
@@ -171,8 +171,10 @@ h1 .terra { color:var(--terra); }
   box-shadow:0 4px 20px rgba(193,124,96,.25);
   transition:transform .15s ease, box-shadow .15s ease;
 }
-.btn-play:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(193,124,96,.35); }
-.btn-play .arrow { font-family:var(--font-mono); }
+@media (hover:hover) and (pointer:fine) {
+  .btn-play:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(193,124,96,.35); }
+}
+.btn-play:active { transform:scale(.98); }
 
 .footnote {
   margin:0; padding-top:1.5rem;
@@ -215,6 +217,10 @@ footer a { color:var(--moss-bright); }
     <h1>Who plays <span class="terra">like this?</span></h1>
     <p class="lede">Every NBA player-season, mapped by how they play. The closer two dots sit, the more alike their games.</p>
 
+    <p class="cta-row">
+      <a class="btn-play" href="https://hoops.dumbmodel.com/play.html">Play today&rsquo;s five</a>
+    </p>
+
     <figure class="hero-figure">
       <div class="hero-stage">
         <img src="/assets/hero-atlas.png" width="1600" height="900"
@@ -238,10 +244,6 @@ footer a { color:var(--moss-bright); }
         <p class="legend__note">Eight k-means clusters over the model&rsquo;s 64 dimensions; each name is that cluster&rsquo;s average stat profile, and the number is its seasons. The orange cloud up top is the shooters &mdash; Korver &rsquo;14&ndash;15 sits in it.</p>
       </figcaption>
     </figure>
-
-    <p class="cta-row">
-      <a class="btn-play" href="https://hoops.dumbmodel.com/play.html">Play <span class="arrow" aria-hidden="true">&rarr;</span></a>
-    </p>
 
     <p class="footnote">12,966 NBA player-seasons, 1996&ndash;97 to 2025&ndash;26, one model (MTNN v5, 64 dimensions). Atlas data built 2026-10-20. This map measures how players play, not how good they are.</p>
   </div>
