@@ -24,7 +24,7 @@
     <itunes:category text="Sports">
       <itunes:category text="Outdoor" />
     </itunes:category>
-    <lastBuildDate>Wed, 30 Dec 2026 18:48:19 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 18:46:36 +0000</lastBuildDate>
     <item>
       <title>Evening Wrap — Aug 15, 2026</title>
       <description>6-voice evening wrap: work shipped, industry moves, markets close, MLB/WNBA finals, puzzle</description>
@@ -947,6 +947,54 @@
       <itunes:episode>77</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:duration>279</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Port Aransas Daily Fishing Report — Thursday, December 31, 2026</title>
+      <description>Scout anchors and Jordan reports from the docks: foggy New Year's Eve go call, incoming tide window, jetty sheepshead, spot by spot, and the weekend wind outlook for Port Aransas.</description>
+      <guid isPermaLink="true">https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-f4f25e7e-c34c-4411-bb02-7ee354c29aea.mp3</guid>
+      <pubDate>Thu, 31 Dec 2026 12:10:57 +0000</pubDate>
+      <enclosure url="https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-f4f25e7e-c34c-4411-bb02-7ee354c29aea.mp3" length="11127294" type="audio/mpeg" />
+      <itunes:author>Cameron Davis</itunes:author>
+      <itunes:episode>78</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>694</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Port Aransas Daily Fishing Report — Midday Update, Thursday, December 31, 2026</title>
+      <description>Midday update for New Year's Eve: fish 1:00-3:30 PM, shrimp tight to Charlie's Pasture Pier pilings for black drum in high, barely-falling water; fog after 3 PM, weekend wind building.</description>
+      <guid isPermaLink="true">https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-a1bc74a7-0a91-40e4-973b-2552bd78ae21.mp3</guid>
+      <pubDate>Thu, 31 Dec 2026 18:46:54 +0000</pubDate>
+      <enclosure url="https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-a1bc74a7-0a91-40e4-973b-2552bd78ae21.mp3" length="3645822" type="audio/mpeg" />
+      <itunes:author>Cameron Davis</itunes:author>
+      <itunes:episode>79</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>226</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Port Aransas Daily Fishing Report — Friday, January 1, 2027</title>
+      <description>Scout anchors and Jordan reports from the docks: New Year's Day go inshore and no-go offshore for small boats, early incoming-tide window, shrimp under a popping cork, spot by spot, and the weekend front outlook for Port Aransas.</description>
+      <guid isPermaLink="true">https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-921b0581-9760-4e36-a551-bdc6a8b5e756.mp3</guid>
+      <pubDate>Fri, 01 Jan 2027 12:10:47 +0000</pubDate>
+      <enclosure url="https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-921b0581-9760-4e36-a551-bdc6a8b5e756.mp3" length="9163902" type="audio/mpeg" />
+      <itunes:author>Cameron Davis</itunes:author>
+      <itunes:episode>80</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>571</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Port Aransas Daily Fishing Report — Midday Update, Friday, January 1, 2027</title>
+      <description>Midday update for New Year's Day: fish 1:00-3:30 PM, live shrimp tight to Roberts Point pilings for sheepshead in water already above the predicted high; wind building this weekend ahead of Sunday night's front.</description>
+      <guid isPermaLink="true">https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-8d2e1e32-8e09-437e-9d16-9ae3082403a0.mp3</guid>
+      <pubDate>Fri, 01 Jan 2027 18:46:23 +0000</pubDate>
+      <enclosure url="https://muse.ai/podcasts/media/388819854325026/8633740d-c424-5453-b140-a247d10946b6/ep-8d2e1e32-8e09-437e-9d16-9ae3082403a0.mp3" length="4453374" type="audio/mpeg" />
+      <itunes:author>Cameron Davis</itunes:author>
+      <itunes:episode>81</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>277</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
