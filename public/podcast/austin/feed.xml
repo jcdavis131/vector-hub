@@ -27,7 +27,7 @@
     <itunes:category text="Science">
       <itunes:category text="Nature" />
     </itunes:category>
-    <lastBuildDate>Wed, 30 Dec 2026 12:56:12 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 12:56:27 +0000</lastBuildDate>
     <item>
       <title>Austin Daily Sky and Creek Report — Sunday, December 27, 2026</title>
       <description>Scout and Alex with Austin weather, nature and local news: sunny 63, Bonaparte's gulls on Lady Bird Lake, tree recycling and New Year's Eve plans.</description>
@@ -86,6 +86,30 @@
       <itunes:episode>5</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <itunes:duration>376</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Austin Daily Sky and Creek Report — Thursday, December 31, 2026</title>
+      <description>Scout and Alex with New Year's Eve in Austin: morning fog, a low-seventies afternoon, dry Greenbelt trails, tomorrow's Big First Day bird walks, and tonight's Auditorium Shores party logistics.</description>
+      <guid isPermaLink="true">https://muse.ai/podcasts/media/388819854325026/4107b1b5-c00c-4c07-911d-5334db5d653b/ep-d9a29466-d748-4576-b05c-8d9456025228.mp3</guid>
+      <pubDate>Thu, 31 Dec 2026 12:56:46 +0000</pubDate>
+      <enclosure url="https://muse.ai/podcasts/media/388819854325026/4107b1b5-c00c-4c07-911d-5334db5d653b/ep-d9a29466-d748-4576-b05c-8d9456025228.mp3" length="6080382" type="audio/mpeg" />
+      <itunes:author>Cameron Davis</itunes:author>
+      <itunes:episode>6</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>378</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>Austin Daily Sky and Creek Report — Friday, January 1, 2027</title>
+      <description>Scout and Alex with a mild New Year's Day go call: cloudy morning clearing to low seventies, dry Greenbelt trails, Barton Springs Polar Bear Splash, Travis Audubon Big First Day birding, and CapMetro holiday service.</description>
+      <guid isPermaLink="true">https://muse.ai/podcasts/media/388819854325026/4107b1b5-c00c-4c07-911d-5334db5d653b/ep-b6dcd2ed-1bea-42e2-8625-d004b501225e.mp3</guid>
+      <pubDate>Fri, 01 Jan 2027 12:56:15 +0000</pubDate>
+      <enclosure url="https://muse.ai/podcasts/media/388819854325026/4107b1b5-c00c-4c07-911d-5334db5d653b/ep-b6dcd2ed-1bea-42e2-8625-d004b501225e.mp3" length="6390270" type="audio/mpeg" />
+      <itunes:author>Cameron Davis</itunes:author>
+      <itunes:episode>7</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:duration>398</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
